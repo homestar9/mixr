@@ -5,9 +5,14 @@
      *
      * Three call shapes:
      *
-     *   1. Fluent (3.0), current module:
+     *   1. Fluent (3.0), current module. Returns a MixrScope; see
+     *      models/MixrScope.cfc for the full method list:
      *        ##mixr().path( "resources/js/app.js" )##
      *        ##mixr().tags( "resources/js/app.js" )##
+     *        ##mixr().cssTags( "resources/js/app.js" )##
+     *        ##mixr().jsTags( "resources/js/app.js" )##
+     *        ##mixr().bundle( "resources/js/app.js" )##
+     *        ##mixr().criticalCss()##
      *        ##mixr().viteClient()##
      *        ##mixr().isHot()##
      *

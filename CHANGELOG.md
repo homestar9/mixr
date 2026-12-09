@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ----
 
+## [Unreleased]
+
+## [3.0.2] - 2026-12-09
+
+* **Internals** - `this.version` in `ModuleConfig.cfc` is now read from `box.json`, so the version lives in one place.
+* **Internals** - Releases now use `commandbox-release` (`release.json`) instead of the old `build/Build.cfc` task.
+
+## [3.0.1] => 2026-07-15
+
+* **Compat** - Verified support for Vite 5 through 8. Vite 8 does not change the manifest format, and the Vite driver ignores fields it does not use, so no code changes were needed. Added Vite 8 manifest tests.
+* **Docs** - The readme now lists the supported Vite versions, and the `devMode` examples use `controller.getSetting( "environment" )`.
+* **Tests** - Escaped special characters in test specs.
+
 ## [3.0.0] => 2026-06-19
 
 * **New** — First-class **Vite** support: production manifest resolution, dev-server hot reload via the Vite hot file, CSS aggregation across imported chunks, `<link rel="modulepreload">` emission, and `@vite/client` injection (deduped per request).

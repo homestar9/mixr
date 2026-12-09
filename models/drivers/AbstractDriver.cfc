@@ -29,7 +29,7 @@ component {
 	 * collaborators, and registers a manifest-reload listener so derived
 	 * caches are invalidated whenever the underlying manifest is reparsed.
 	 *
-	 * @settings   Effective settings struct (already cascaded by Mixr).
+	 * @settings   Effective settings struct (already resolved for this module by Mixr.effectiveSettings()).
 	 * @moduleRoot Filesystem-relative module root used to resolve manifest/hot paths.
 	 * @store      Singleton ManifestStore for parsed-manifest caching.
 	 * @watcher    Singleton HotFileWatcher for dev-server detection.

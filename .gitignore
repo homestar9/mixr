@@ -1,6 +1,7 @@
 # Artifacts and temp folders
 .artifacts/**
 .tmp/**
+plans/**
 
 # Engine + Secrets
 .env
@@ -20,3 +21,7 @@ modules/**
 
 # log files
 logs/**
+
+# commandbox-release build output
+.tmp/
+.artifacts/
