@@ -10,7 +10,7 @@ component {
 	this.author 			= "Angry Sam Productions, Inc.";
 	this.webURL 			= "https://github.com/homestar9/mixr";
 	this.description 		= "ColdBox asset helper for Vite, Laravel Mix, ColdBox Elixir, and custom manifest bundlers";
-	this.version 			= "@build.version@+@build.number@";
+	this.version 			= readPackageVersion();
 
 	// Model Namespace
 	this.modelNamespace		= "mixr";
@@ -51,6 +51,33 @@ component {
 	 * Fired when the module is unregistered and unloaded
 	 */
 	function onUnload(){
+
+	}
+
+    /**
+	 * readPackageVersion
+	 * Reads this module's version out of box.json, which is the single source of truth for it.
+	 * CommandBox, ForgeBox and commandbox-release all read box.json, so the version lives in one place.
+	 *
+	 * @return The semver from box.json, or "" if it cannot be read.
+	 */
+	private string function readPackageVersion(){
+        
+		try {
+
+			var boxJsonPath = getDirectoryFromPath( getCurrentTemplatePath() ) & "box.json";
+
+			if ( !fileExists( boxJsonPath ) ) {
+				return "";
+			}
+
+			var boxJson = deserializeJSON( fileRead( boxJsonPath ) );
+
+			return structKeyExists( boxJson, "version" ) ? boxJson.version : "";
+
+		} catch ( any e ) {
+			return "";
+		}
 
 	}
 
