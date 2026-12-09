@@ -79,9 +79,10 @@ component
 	 * detected from the RequestContext; pass `options.criticalEvent` to
 	 * override or `options.skipCritical = true` to force standard output.
 	 *
-	 * Per-request dedupe: the inline `<style>` is emitted only on the first
-	 * `tags()` call per moduleName per request. Subsequent calls in the same
-	 * request still get their preload-swap link, but no duplicate `<style>`.
+	 * Per-request dedupe: the first call per moduleName per request that
+	 * actually emits an inline `<style>` sets the inline-rendered flag. Later
+	 * calls in the same request still get their preload-swap link, but no
+	 * duplicate `<style>`. A `skipCritical` or critical-less call sets nothing.
 	 *
 	 * @entry      Logical entry path.
 	 * @moduleName Module to resolve from. Defaults to root app when omitted.
@@ -127,10 +128,10 @@ component
 	 * Companion to `jsTags()`. In dev mode the Vite driver returns "" (CSS
 	 * is injected via the entry script).
 	 *
-	 * Per-request dedupe: the first `cssTags()` (or `tags()`) call per
-	 * moduleName per request sets the inline-rendered flag. Later calls in
-	 * the same request still get their preload-swap link, but no duplicate
-	 * inline `<style>`.
+	 * Per-request dedupe: shared with `tags()`. The first call per moduleName
+	 * per request that actually emits an inline `<style>` sets the
+	 * inline-rendered flag. Later calls in the same request still get their
+	 * preload-swap link, but no duplicate inline `<style>`.
 	 *
 	 * @entry      Logical entry path.
 	 * @moduleName Module to resolve from. Defaults to root app when omitted.
