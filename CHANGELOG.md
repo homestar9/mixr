@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-09
+
 * **Internals** - `this.version` in `ModuleConfig.cfc` is now read from `box.json`, so the version lives in one place.
 * **Internals** - Releases now use `commandbox-release` (`release.json`) instead of the old `build/Build.cfc` task.
 
