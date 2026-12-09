@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ----
 
+## [Unreleased]
+
+* **Internals** - `this.version` in `ModuleConfig.cfc` is now read from `box.json`, so the version lives in one place.
+* **Internals** - Releases now use `commandbox-release` (`release.json`) instead of the old `build/Build.cfc` task.
+
 ## [3.0.1] => 2026-07-15
 
 * **Compat** - Verified support for Vite 5 through 8. Vite 8 does not change the manifest format, and the Vite driver ignores fields it does not use, so no code changes were needed. Added Vite 8 manifest tests.
